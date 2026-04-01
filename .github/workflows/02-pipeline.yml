@@ -1,0 +1,34 @@
+name: Pipeline Completo
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Build
+        run: echo "Build executado"
+
+  test:
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Test
+        run: echo "Testes executados"
+
+  lint:
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Lint
+        run: echo "Lint executado"
+
+  deploy:
+    runs-on: ubuntu-latest
+    needs: [test, lint]
+    steps:
+      - name: Deploy
+        run: echo "Deploy realizado"
+
